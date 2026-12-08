@@ -18,7 +18,7 @@ public record ProductRequest(
         
         String imageUrl,
         
-        boolean flashSale,
+        Boolean flashSale,
         
         BigDecimal salePrice,
         
