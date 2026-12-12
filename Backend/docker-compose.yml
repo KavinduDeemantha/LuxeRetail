@@ -1,49 +1,54 @@
 services:
   user-db:
-    image: postgres:17
+    image: postgres:17-alpine
     container_name: luxeretail-user-db
-    restart: unless-stopped
-
     environment:
-      POSTGRES_DB: luxeretail_users
-      POSTGRES_USER: user_service
-      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in the environment}
-
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: luxeretail_user_db
     ports:
-      - "5432:5432"
-
+      - "5433:5432"
     volumes:
       - user_db_data:/var/lib/postgresql/data
 
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U user_service -d luxeretail_users"]
-      interval: 5s
-      timeout: 5s
-      retries: 5
-
-  payment-db:
-    image: postgres:17
-    container_name: luxeretail-payment-db
-    restart: unless-stopped
-
+  product-db:
+    image: postgres:17-alpine
+    container_name: luxeretail-product-db
     environment:
-      POSTGRES_DB: luxeretail_payments
-      POSTGRES_USER: payment_service
-      POSTGRES_PASSWORD: payment_dev_password
-
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: luxeretail_product_db
     ports:
       - "5434:5432"
+    volumes:
+      - product_db_data:/var/lib/postgresql/data
 
+  payment-db:
+    image: postgres:17-alpine
+    container_name: luxeretail-payment-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: luxeretail_payment_db
+    ports:
+      - "5435:5432"
     volumes:
       - payment_db_data:/var/lib/postgresql/data
 
-    healthcheck:
-      test:
-        ["CMD-SHELL", "pg_isready -U payment_service -d luxeretail_payments"]
-      interval: 5s
-      timeout: 5s
-      retries: 5
+  order-db:
+    image: postgres:17-alpine
+    container_name: luxeretail-order-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: luxeretail_order_db
+    ports:
+      - "5436:5432"
+    volumes:
+      - order_db_data:/var/lib/postgresql/data
 
 volumes:
   user_db_data:
+  product_db_data:
   payment_db_data:
+  order_db_data:
