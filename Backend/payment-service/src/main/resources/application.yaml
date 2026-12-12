@@ -1,23 +1,18 @@
 server:
-  port: 8083
+  port: ${PORT:8083}
 
 spring:
   application:
     name: payment-service
-
   datasource:
-    url: jdbc:postgresql://localhost:5434/luxeretail_payments
-    username: payment_service
-    password: payment_dev_password
+    url: ${DB_URL:jdbc:postgresql://localhost:5435/luxeretail_payment_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
     driver-class-name: org.postgresql.Driver
-
   jpa:
     hibernate:
       ddl-auto: update
-    show-sql: true
-    properties:
-      hibernate:
-        format_sql: true
+    open-in-view: false
 
 management:
   endpoints:
