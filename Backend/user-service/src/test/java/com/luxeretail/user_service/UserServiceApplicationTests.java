@@ -1,4 +1,4 @@
-package user_service;
+package com.luxeretail.user_service;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -9,5 +9,4 @@ class UserServiceApplicationTests {
 	@Test
 	void contextLoads() {
 	}
-
 }
