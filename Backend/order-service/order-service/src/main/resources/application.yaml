@@ -1,0 +1,58 @@
+server:
+  port: 8084
+  address: 127.0.0.1
+
+app:
+  currency: ${SHOP_CURRENCY:USD}
+  security:
+    # Shared example key for local testing only.
+    local-secret: ${ORDER_DEV_JWT_SECRET:local-order-service-demo-secret-change-me-0123456789}
+
+spring:
+  application:
+    name: order-service
+
+  datasource:
+    url: ${ORDER_DB_URL:jdbc:postgresql://localhost:5434/order_db}
+    username: ${ORDER_DB_USER:order_app}
+    password: ${ORDER_DB_PASSWORD:order_dev_password}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+  flyway:
+    enabled: true
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: app
+    password: rabbit_dev_password
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+clients:
+  product-service:
+     base-url: ${PRODUCT_SERVICE_URL:http://localhost:8082}
+#     base-url: http://127.0.0.1:8084/local-mocks
+
+  inventory-service:
+    base-url: ${INVENTORY_SERVICE_URL:http://localhost:8083}
+#   base-url: http://127.0.0.1:8084/local-mocks
+
+
+
+  endpoint:
+    health:
+      # Show diagnostic details during local development.
+      show-details: always
