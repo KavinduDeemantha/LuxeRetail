@@ -37,7 +37,7 @@ public class JwtService {
         if (this.secret.length < 32) {
             throw new IllegalStateException("JWT_SECRET must be at least 32 bytes");
         }
-        if (expiration.isZero() || expiration.isNegative()) {
+        if (this.expiration.isZero() || this.expiration.isNegative()) {
             throw new IllegalStateException("JWT expiration must be positive");
         }
     }

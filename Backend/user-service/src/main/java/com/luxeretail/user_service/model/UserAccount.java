@@ -49,7 +49,7 @@ public class UserAccount {
     @Column(nullable = false)
     private Instant updatedAt;
 
-    protected UserAccount() {
+    public UserAccount() {
     }
 
     @PrePersist
