@@ -7,7 +7,7 @@ services:
     environment:
       POSTGRES_DB: luxeretail_users
       POSTGRES_USER: user_service
-      POSTGRES_PASSWORD: local_dev_password
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in the environment}
 
     ports:
       - "5432:5432"
