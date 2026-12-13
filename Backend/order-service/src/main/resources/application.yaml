@@ -1,5 +1,5 @@
 server:
-  port: 8084
+  port: ${PORT:8084}
   address: 127.0.0.1
 
 app:
@@ -40,8 +40,3 @@ clients:
   inventory-service:
     base-url: ${INVENTORY_SERVICE_URL:http://localhost:8085}
   #   base-url: http://127.0.0.1:8084/local-mocks
-
-  endpoint:
-    health:
-      # Show diagnostic details during local development.
-      show-details: always
