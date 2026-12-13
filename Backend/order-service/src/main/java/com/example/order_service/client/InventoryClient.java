@@ -52,7 +52,7 @@ public class InventoryClient {
         try {
             InventoryReservationResponse response =
                     restClient.post()
-                            .uri("/internal/reservations")
+                            .uri("/api/inventory/reservations")
                             .body(request)
                             .retrieve()
                             .body(InventoryReservationResponse.class);

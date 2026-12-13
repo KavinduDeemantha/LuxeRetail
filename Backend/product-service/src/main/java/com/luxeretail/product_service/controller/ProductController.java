@@ -10,16 +10,21 @@ import org.springframework.http.CacheControl;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
+
+import com.luxeretail.product_service.client.InventoryClient;
 
 @RestController
 @RequestMapping("/api/products")
 public class ProductController {
 
     private final ProductService service;
+    private final InventoryClient inventoryClient;
 
-    public ProductController(ProductService service) {
+    public ProductController(ProductService service, InventoryClient inventoryClient) {
         this.service = service;
+        this.inventoryClient = inventoryClient;
     }
 
     private <T> ResponseEntity<T> cached(T body) {
@@ -63,5 +68,11 @@ public class ProductController {
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.delete(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/{id}/stock")
+    public Map<String, Object> stock(@PathVariable Long id) {
+        Integer stock = inventoryClient.availableStock(id);
+        return Map.of("productId", id, "availableStock", stock == null ? "unknown" : stock);
     }
 }

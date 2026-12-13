@@ -22,3 +22,7 @@ management:
 
 server:
   port: ${PORT:8082}
+
+clients:
+  inventory-service:
+    base-url: ${INVENTORY_SERVICE_URL:http://localhost:8085}
